@@ -66,7 +66,7 @@
         <div class="cal-badge-row">${todayPill}${calPill(dayType)}${statusBadge}</div>
       </div>
       <div class="cal-divider"></div>
-      ${body}
+      ${runsLine(dateStr)}${body}
     </div>`;
   }
 

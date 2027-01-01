@@ -233,6 +233,7 @@
     renderDashboard();
     renderMobilityLogger();
     renderRehabLogger();
+    initRuns();
 
     PartnerSync.init({
       getSummary: partnerSummary,

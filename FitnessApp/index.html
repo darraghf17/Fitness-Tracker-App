@@ -24,6 +24,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="css/app.css?v=7" />
   <link rel="stylesheet" href="css/partner.css?v=1" />
+  <link rel="stylesheet" href="css/runs.css?v=1" />
 </head>
 
 <body>
@@ -70,6 +71,9 @@
         <span class="streak-pill streak-mob" id="mob-streak">🔥 0 mobility</span>
       </div>
     </div>
+
+    <!-- Runna runs (filled in by runs.js) -->
+    <div id="runs-card" class="card" hidden></div>
 
     <!-- Partner progress (filled in by partner.js) -->
     <div id="partner-card" class="card" hidden></div>
@@ -393,6 +397,27 @@
       <ul class="train-days-preview" id="train-days-preview"></ul>
     </div>
 
+    <!-- Runna runs (runs.js) -->
+    <div class="card">
+      <div class="card-title">Runna</div>
+      <form id="runs-form">
+        <div class="form-group">
+          <label for="runs-url">Runna calendar link</label>
+          <input type="text" id="runs-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://cal.runna.com/…" />
+        </div>
+        <p class="runs-note" id="runs-error" role="alert"></p>
+        <button class="btn btn-primary btn-full">Show my runs</button>
+        <p class="runs-note">The link stays on this phone. Runna still plans your running.</p>
+      </form>
+      <div id="runs-linked" hidden>
+        <p class="runs-note" id="runs-status" aria-live="polite"></p>
+        <div class="runs-actions">
+          <button type="button" class="btn btn-secondary" id="btn-runs-refresh">Update now</button>
+          <button type="button" class="btn btn-secondary" id="btn-runs-remove">Remove link</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Partner sharing (filled in by partner.js) -->
     <div id="partner-account" class="card"></div>
 
@@ -488,7 +513,7 @@
 
 </div><!-- /#app -->
 
-<script src="js/store.js?v=2"></script>
+<script src="js/store.js?v=3"></script>
 <script src="js/data.js?v=6"></script>
 <script src="js/utils.js?v=8"></script>
 <script src="js/checklist.js?v=1"></script>
@@ -497,9 +522,10 @@
 <script src="js/rehab.js?v=5"></script>
 <script src="js/progress.js?v=7"></script>
 <script src="js/metrics.js?v=2"></script>
-<script src="js/calendar.js?v=5"></script>
+<script src="js/calendar.js?v=6"></script>
+<script src="js/runs.js?v=1"></script>
 <script src="js/partner-config.js?v=1"></script>
 <script src="js/partner.js?v=1"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

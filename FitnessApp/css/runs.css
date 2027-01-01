@@ -1,0 +1,19 @@
+/* Runna runs: Home card, Settings card and Calendar line (js/runs.js) */
+.run-row { display: flex; gap: 12px; padding: 10px 0; font-size: 14px; border-top: 1px solid var(--border); }
+.card-title + .run-row { border-top: 0; padding-top: 0; }
+details.run-row { display: block; }
+.run-row summary { display: flex; gap: 12px; cursor: pointer; list-style: none; }
+.run-row summary::-webkit-details-marker { display: none; }
+.run-row summary::after { content: '⌄'; margin-left: auto; color: var(--text-sec); line-height: 1; }
+.run-row[open] summary::after { transform: rotate(180deg); }
+.run-row summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.run-day { flex: 0 0 76px; color: var(--text-sec); }
+.run-title { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.run-time { display: block; font-weight: 400; color: var(--text-sec); }
+.run-notes { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--text-sec); white-space: pre-line; overflow-wrap: anywhere; }
+.run-line { font-size: 13px; font-weight: 600; margin-bottom: 8px; overflow-wrap: anywhere; }
+.runs-note { font-size: 13px; line-height: 1.5; color: var(--text-sec); margin: 8px 0; }
+.runs-note:empty { display: none; }
+.runs-actions { display: flex; gap: 10px; margin-top: 12px; }
+.runs-actions .btn { flex: 1; }
+.run-notes a { display: block; margin-top: 8px; color: var(--primary); font-weight: 600; }

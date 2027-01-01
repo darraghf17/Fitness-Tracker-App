@@ -27,6 +27,7 @@
     benchData: 'tt_bench_data',
     benchHist: 'tt_bench_history',
     schemaVer: 'tt_schema_version',
+    runs:      'runna_calendar',   // no tt_ prefix: holds a private link, so it stays out of exports
   };
 
   /* Per-date session-start timestamp lives under a dynamic key. */

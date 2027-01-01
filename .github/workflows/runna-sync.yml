@@ -1,0 +1,29 @@
+name: Runna sync
+# Runna's calendar can't be read by a web page, so this job reads it and leaves
+# an encrypted copy of the planned runs on the runna-data branch for the app.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: runna-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read and encrypt the runs
+        env:
+          RUNNA_ICS_URL: ${{ secrets.RUNNA_ICS_URL }}
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          node .github/scripts/runna-sync.mjs "$RUNNER_TEMP/out/runs.json"
+      - name: Publish to the runna-data branch
+        run: |
+          cp "$RUNNER_TEMP/out/runs.json" .
+          git checkout --orphan runna-data
+          git rm -rfq --cached .
+          git add -f runs.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update planned runs'
+          git push -qf origin runna-data
