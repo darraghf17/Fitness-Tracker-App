@@ -31,10 +31,87 @@
     return 'Block 1';
   }
 
+  /* ─── TRAINING DAYS ─────────────────────────────────────────────────
+     A block's schedule sets which sessions exist and their order. The days
+     picked in Settings set when they happen. Weekdays are 0=Sun … 6=Sat.
+
+     settings.trainingDays is a list of { from:'YYYY-MM-DD', days:[1,3,5] },
+     oldest first. Each pick applies from its date on, so changing days never
+     rewrites past weeks. With no pick, the block's own weekdays are used. */
+  const WEEK_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];   // weeks run Monday to Sunday
+
+  function blockSchedule(blockName) {
+    return BLOCK_SCHEDULES[blockName] || BLOCK_SCHEDULES['Block 1'];
+  }
+
+  function blockTrainingDays(blockName) {
+    const schedule = blockSchedule(blockName);
+    return WEEK_ORDER.filter(d => (schedule[WEEK_DAYS[d]] || 'Rest') !== 'Rest');
+  }
+
+  function trainingPick(dateStr) {
+    return (loadSettings().trainingDays || []).filter(p => p.from <= dateStr).pop() || null;
+  }
+
+  function getTrainingDays(blockName, date) {
+    const pick = trainingPick(toDateStr(date));
+    return pick ? WEEK_ORDER.filter(d => pick.days.includes(d)) : blockTrainingDays(blockName);
+  }
+
+  function saveTrainingDays(days) {
+    const from = toDateStr(new Date());
+    const earlier = (loadSettings().trainingDays || []).filter(p => p.from < from);
+    saveSettings({ trainingDays: [...earlier, { from, days }] });
+  }
+
+  /* The weekday in the block's schedule that this date follows, or -1 for a
+     rest day. Sessions are handed out in order across the picked days and carry
+     on into the next week, so none is lost when there are fewer days than
+     sessions. A pick made mid-week carries on from the session that was due,
+     then the order starts again from the first session on the next Monday. */
+  function getTemplateDay(blockName, date) {
+    const sessions = blockTrainingDays(blockName);
+    const pick = trainingPick(toDateStr(date));
+    if (!pick) return sessions.includes(date.getDay()) ? date.getDay() : -1;
+
+    const days = getTrainingDays(blockName, date);
+    const pos  = days.indexOf(date.getDay());
+    if (pos < 0 || !sessions.length) return -1;
+
+    const from   = new Date(pick.from + 'T00:00:00');
+    const monday = d => addDays(d, -((d.getDay() + 6) % 7));
+    const weeks  = Math.round((monday(date) - monday(from)) / (7 * 86400000));
+    const midweekStart = from.getDay() !== 1;
+    let index;
+    if (midweekStart && weeks === 0) {
+      const passed = days.filter(d => WEEK_ORDER.indexOf(d) < WEEK_ORDER.indexOf(from.getDay())).length;
+      index = sessionDue(blockName, pick) + pos - passed;
+    } else {
+      index = (weeks - (midweekStart ? 1 : 0)) * days.length + pos;
+    }
+    return sessions[index % sessions.length];
+  }
+
+  /* Position in the block's order of the session that was next when a pick was
+     made, going by the days that applied just before it. */
+  function sessionDue(blockName, pick) {
+    const sessions = blockTrainingDays(blockName);
+    const from = new Date(pick.from + 'T00:00:00');
+    for (let back = 1; back <= 7; back++) {
+      const last = getTemplateDay(blockName, addDays(from, -back));
+      if (last >= 0) return (sessions.indexOf(last) + 1) % sessions.length;
+    }
+    return 0;
+  }
+
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+
   function getDayType(blockName, date) {
-    const DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    const schedule = BLOCK_SCHEDULES[blockName] || BLOCK_SCHEDULES['Block 1'];
-    return schedule[DAY[date.getDay()]] || 'Rest';
+    const day = getTemplateDay(blockName, date);
+    return day < 0 ? 'Rest' : blockSchedule(blockName)[WEEK_DAYS[day]];
   }
 
   function formatDisplayDate(dateStr) {

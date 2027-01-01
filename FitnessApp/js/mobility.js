@@ -1289,13 +1289,15 @@
   function renderMobilityLogger() {
     const now        = new Date();
     const dateStr    = toDateStr(now);
-    const dow        = now.getDay();
+    // Follow today's gym session, not the weekday: training days can be moved.
+    const session    = getTemplateDay(loadSettings().block || getAutoBlock(dateStr), now);
+    const dow        = session >= 0 ? session : (now.getDay() === 0 ? 0 : 6);
     const dayInfo    = MOB_DAY_INFO[dow];
 
     const nameEl = document.getElementById('mob-day-name');
     const typeEl = document.getElementById('mob-day-type');
     const ratiEl = document.getElementById('mob-day-rationale');
-    if (nameEl) nameEl.textContent = dayInfo.name;
+    if (nameEl) nameEl.textContent = MOB_DAY_INFO[now.getDay()].name;
     if (typeEl) typeEl.textContent = `${dayInfo.type} · ~30 min`;
     if (ratiEl) ratiEl.textContent = dayInfo.rationale;
 

@@ -1054,3 +1054,21 @@
       padding: 6px;
       cursor: pointer;
     }
+
+    /* ─── Training days (Settings) ─── */
+    .train-days { display: flex; gap: 6px; }
+    .train-days button {
+      flex: 1; min-width: 0; height: 48px; padding: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-input);
+      background: var(--card); color: var(--text-sec);
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .train-days button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .train-days button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .train-days-count { font-size: 15px; font-weight: 700; margin-top: 14px; }
+    .train-days-note { font-size: 13px; line-height: 1.5; color: var(--text-sec); margin: 4px 0 0; }
+    .train-days-note:empty { display: none; }
+    .train-days-label { font-size: 13px; font-weight: 600; color: var(--text-sec); margin: 16px 0 4px; }
+    .train-days-preview { list-style: none; margin: 0; padding: 0; }
+    .train-days-preview li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 14px; font-weight: 600; border-top: 1px solid var(--border); }
+    .train-days-preview li.rest { color: var(--text-sec); font-weight: 400; }

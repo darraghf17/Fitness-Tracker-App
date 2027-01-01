@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="css/app.css?v=6" />
+  <link rel="stylesheet" href="css/app.css?v=7" />
   <link rel="stylesheet" href="css/partner.css?v=1" />
 </head>
 
@@ -375,6 +375,24 @@
       </div>
     </div>
 
+    <!-- Training Days -->
+    <div class="card">
+      <div class="card-title">Training Days</div>
+      <div class="train-days" id="train-days" role="group" aria-label="Training days">
+        <button type="button" data-day="1" aria-label="Monday">Mon</button>
+        <button type="button" data-day="2" aria-label="Tuesday">Tue</button>
+        <button type="button" data-day="3" aria-label="Wednesday">Wed</button>
+        <button type="button" data-day="4" aria-label="Thursday">Thu</button>
+        <button type="button" data-day="5" aria-label="Friday">Fri</button>
+        <button type="button" data-day="6" aria-label="Saturday">Sat</button>
+        <button type="button" data-day="0" aria-label="Sunday">Sun</button>
+      </div>
+      <div class="train-days-count" id="train-days-count" aria-live="polite"></div>
+      <p class="train-days-note" id="train-days-note" aria-live="polite"></p>
+      <div class="train-days-label">Next 7 days</div>
+      <ul class="train-days-preview" id="train-days-preview"></ul>
+    </div>
+
     <!-- Partner sharing (filled in by partner.js) -->
     <div id="partner-account" class="card"></div>
 
@@ -471,17 +489,17 @@
 </div><!-- /#app -->
 
 <script src="js/store.js?v=2"></script>
-<script src="js/data.js?v=5"></script>
-<script src="js/utils.js?v=7"></script>
+<script src="js/data.js?v=6"></script>
+<script src="js/utils.js?v=8"></script>
 <script src="js/checklist.js?v=1"></script>
 <script src="js/gym.js?v=6"></script>
-<script src="js/mobility.js?v=7"></script>
+<script src="js/mobility.js?v=8"></script>
 <script src="js/rehab.js?v=5"></script>
 <script src="js/progress.js?v=7"></script>
 <script src="js/metrics.js?v=2"></script>
-<script src="js/calendar.js?v=4"></script>
+<script src="js/calendar.js?v=5"></script>
 <script src="js/partner-config.js?v=1"></script>
 <script src="js/partner.js?v=1"></script>
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>

@@ -101,6 +101,43 @@
     const s = loadSettings();
     document.getElementById('sett-name').value        = s.athleteName;
     document.getElementById('sett-report-date').value = s.lastReportDate || '';
+    renderTrainingDays();
+  }
+
+  function renderTrainingDays() {
+    const today = new Date();
+    const block = d => loadSettings().block || getAutoBlock(toDateStr(d));
+    const days  = getTrainingDays(block(today), today);
+    const total = blockTrainingDays(block(today)).length;
+
+    document.querySelectorAll('#train-days button').forEach(btn => {
+      btn.setAttribute('aria-pressed', days.includes(Number(btn.dataset.day)));
+    });
+    document.getElementById('train-days-count').textContent =
+      `${days.length} day${days.length === 1 ? '' : 's'} a week`;
+
+    let note = '';
+    if (days.length < total) note = `Your plan has ${total} sessions, so they carry on into the next week and none are skipped.`;
+    if (days.length > total) note = `Your plan has ${total} sessions, so they start again on the extra days.`;
+    document.getElementById('train-days-note').textContent = note;
+
+    document.getElementById('train-days-preview').innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const d    = addDays(today, i);
+      const type = getDayType(block(d), d);
+      return `<li class="${type === 'Rest' ? 'rest' : ''}"><span>${i === 0 ? 'Today' : formatDisplayDate(toDateStr(d))}</span><span>${type}</span></li>`;
+    }).join('');
+  }
+
+  function toggleTrainingDay(day) {
+    const today = new Date();
+    const days  = getTrainingDays(loadSettings().block || getAutoBlock(toDateStr(today)), today);
+    const next  = days.includes(day) ? days.filter(d => d !== day) : [...days, day];
+    if (!next.length) {
+      document.getElementById('train-days-note').textContent = 'Keep at least one training day.';
+      return;
+    }
+    saveTrainingDays(next);
+    renderTrainingDays();
   }
 
   /* ─── SETTINGS LISTENERS ────────────────────────────────────────── */
@@ -108,6 +145,10 @@
     document.getElementById('sett-name').addEventListener('input', e => {
       saveSettings({ athleteName: e.target.value });
       renderDashboard();
+    });
+
+    document.querySelectorAll('#train-days button').forEach(btn => {
+      btn.addEventListener('click', () => toggleTrainingDay(Number(btn.dataset.day)));
     });
 
     document.getElementById('sett-report-date').addEventListener('change', e => {
@@ -164,7 +205,9 @@
       });
     });
     Object.values(days).forEach(d => { d.detail = d.parts.join(' · '); });
-    return { name: (loadSettings().athleteName || 'Darragh').split(' ')[0], goal: 5, days };
+    const settings = loadSettings(), now = new Date();
+    const goal = getTrainingDays(settings.block || getAutoBlock(toDateStr(now)), now).length;
+    return { name: (settings.athleteName || 'Darragh').split(' ')[0], goal, days };
   }
 
   /* ─── INIT ──────────────────────────────────────────────────────── */

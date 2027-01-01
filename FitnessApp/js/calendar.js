@@ -11,11 +11,7 @@
   }
 
   function calDayType(dateStr, sett) {
-    const d   = new Date(dateStr + 'T00:00:00');
-    const blk = calBlock(dateStr, sett);
-    const DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-    const dn  = DAY[d.getDay()];
-    return (BLOCK_SCHEDULES[blk] || BLOCK_SCHEDULES['Block 1'])[dn] || 'Rest';
+    return getDayType(calBlock(dateStr, sett), new Date(dateStr + 'T00:00:00'));
   }
 
   function calExercises(dayType) {

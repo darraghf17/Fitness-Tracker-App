@@ -33,4 +33,5 @@
     block: '',
     blockStartDate: '',
     lastReportDate: '',
+    trainingDays: [],   // see TRAINING DAYS in utils.js
   };
