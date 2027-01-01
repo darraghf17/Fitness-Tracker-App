@@ -42,6 +42,7 @@
 
   function writeJSON(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    if (typeof PartnerSync !== 'undefined') PartnerSync.changed();
   }
 
   function removeKey(key) {

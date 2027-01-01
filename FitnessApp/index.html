@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="css/app.css?v=6" />
+  <link rel="stylesheet" href="css/partner.css?v=1" />
 </head>
 
 <body>
@@ -69,6 +70,9 @@
         <span class="streak-pill streak-mob" id="mob-streak">🔥 0 mobility</span>
       </div>
     </div>
+
+    <!-- Partner progress (filled in by partner.js) -->
+    <div id="partner-card" class="card" hidden></div>
 
     <!-- Last Sessions -->
     <div class="section-label">Last Sessions</div>
@@ -371,6 +375,9 @@
       </div>
     </div>
 
+    <!-- Partner sharing (filled in by partner.js) -->
+    <div id="partner-account" class="card"></div>
+
     <!-- Coach Report -->
     <div class="card">
       <div class="card-title">Coach Report</div>
@@ -463,7 +470,7 @@
 
 </div><!-- /#app -->
 
-<script src="js/store.js?v=1"></script>
+<script src="js/store.js?v=2"></script>
 <script src="js/data.js?v=5"></script>
 <script src="js/utils.js?v=7"></script>
 <script src="js/checklist.js?v=1"></script>
@@ -473,6 +480,8 @@
 <script src="js/progress.js?v=7"></script>
 <script src="js/metrics.js?v=2"></script>
 <script src="js/calendar.js?v=4"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/partner-config.js?v=1"></script>
+<script src="js/partner.js?v=1"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>

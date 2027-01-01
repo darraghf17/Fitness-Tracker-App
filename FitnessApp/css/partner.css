@@ -1,0 +1,20 @@
+/* Partner progress card. Identical in both apps; uses each app's own colours. */
+#partner-card[hidden] { display: none; }
+.partner-title { font-size: 17px; font-weight: 700; margin: 0 0 12px; }
+.partner-note { font-size: 14px; line-height: 1.5; color: var(--text-sec); margin: 0 0 12px; }
+.partner-note:last-child { margin-bottom: 0; }
+.partner-note.partner-problem { color: #9e342b; }
+.partner-note.partner-problem:empty { display: none; }
+.partner-updated { font-size: 12px; color: var(--text-sec); margin: 0; }
+.partner-today { background: #f0f3ee; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
+.partner-today.done { background: var(--primary-lt); }
+.partner-today strong { display: block; font-size: 15px; }
+.partner-today span { display: block; font-size: 13px; line-height: 1.5; color: var(--text-sec); margin-top: 2px; }
+.partner-days { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 14px; }
+.partner-day { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 11px; color: var(--text-sec); }
+.partner-day b { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; background: #f0f3ee; border: 1px solid #e0e7dc; }
+.partner-day.part b { border: 2px solid var(--primary); }
+.partner-day.done b { background: var(--primary); border-color: var(--primary); color: #fff; }
+.partner-day.today b { outline: 2px solid var(--primary); outline-offset: 2px; }
+#partner-account form label { display: block; margin: 0 0 6px; }
+#partner-account form input { width: 100%; margin-bottom: 14px; }

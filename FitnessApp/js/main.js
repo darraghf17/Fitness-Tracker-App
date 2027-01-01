@@ -142,6 +142,31 @@
 
   }
 
+  /* ─── PARTNER SUMMARY ───────────────────────────────────────────── */
+  // The only data shared with the partner app: no weights, notes, pain or HR.
+  function partnerSummary() {
+    const days = {};
+    const day = date => (days[date] = days[date] || { main: false, title: '', parts: [] });
+    loadSessions(KEY_GYM).forEach(s => {
+      if (!s.date) return;
+      const d = day(s.date), all = s.exercises || [], done = all.filter(e => !e.skipped).length;
+      d.main = true;
+      d.title = s.dayType || 'Gym';
+      d.parts = all.length ? [`${done} of ${all.length} exercises`] : [];
+      if (s.zone2) d.parts.push(`${s.zone2.duration} min cardio`);
+    });
+    [[KEY_MOB, 'Mobility'], [KEY_REHAB, 'Rehab']].forEach(([key, label]) => {
+      loadSessions(key).forEach(s => {
+        if (!s.date) return;
+        const d = day(s.date);
+        if (d.title) d.parts.push(label.toLowerCase() + ' done');
+        else d.title = label;
+      });
+    });
+    Object.values(days).forEach(d => { d.detail = d.parts.join(' · '); });
+    return { name: (loadSettings().athleteName || 'Darragh').split(' ')[0], goal: 5, days };
+  }
+
   /* ─── INIT ──────────────────────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', () => {
     // navigateTo handles the per-screen render (including home & settings).
@@ -165,4 +190,12 @@
     renderDashboard();
     renderMobilityLogger();
     renderRehabLogger();
+
+    PartnerSync.init({
+      getSummary: partnerSummary,
+      openSettings: () => {
+        navigateTo('screen-settings');
+        document.getElementById('partner-account').scrollIntoView();
+      },
+    });
   });

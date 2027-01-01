@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a7c59">
+  <meta name="description" content="Four weekly strength sessions, each with a 10-minute walk at 4 km/h.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Movement">
+  <title>Mother’s Movement</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/partner.css">
+  <script defer src="js/programme.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/reminders.js"></script>
+  <script defer src="js/partner-config.js"></script>
+  <script defer src="js/partner.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#screen-home">Skip to content</a>
+<main id="app">
+  <div id="storage-warning" class="notice warning" role="alert" hidden></div>
+  <section id="screen-home" class="screen active" tabindex="-1" aria-label="Home">
+    <header class="topline"><div><div class="eyebrow">Mother’s Movement</div><h1 id="greeting">Hello, Mum</h1></div><button class="icon-btn" data-screen="settings" aria-label="Settings">⚙</button></header>
+    <div class="card hero-card"><div class="hero-date" id="hero-date"></div><span class="tag light">4 sessions per week</span><h2 id="hero-title"></h2><p id="hero-copy"></p><button class="btn hero-button btn-full" id="today-button"></button></div>
+    <div class="cta-row"><button class="cta-card" data-routine="lower"><span aria-hidden="true">↗</span><strong>Lower body</strong><small>Monday & Thursday</small></button><button class="cta-card walk-cta" data-routine="upper"><span aria-hidden="true">↗</span><strong>Upper body</strong><small>Tuesday & Friday</small></button></div>
+    <div class="card"><div class="section-heading"><h2>This week</h2><span class="tag" id="weekly-target">4 strength sessions</span></div><div id="week-dots" class="week-dots"></div><p id="week-copy" class="muted"></p></div>
+    <div id="partner-card" class="card" hidden></div>
+    <div class="section-label">Your last sessions</div><div class="last-sessions-row" id="last-sessions"></div>
+  </section>
+  <section id="screen-strength" class="screen" tabindex="-1" aria-label="Strength"><div class="screen-header"><h1>Training</h1><p>Tick each item when complete.</p></div><div id="strength-content"></div></section>
+  <section id="screen-progress" class="screen" tabindex="-1" aria-label="Progress"><div class="screen-header"><h1>Progress</h1><p>Sessions and completed exercises.</p></div><div id="progress-content"></div></section>
+  <section id="screen-plan" class="screen" tabindex="-1" aria-label="Programme"><div class="screen-header"><h1>Programme</h1><p>Four strength sessions. A 10-minute walk at 4 km/h with each.</p></div><div id="plan-content"></div><details class="card guidance"><summary>Exercise references</summary><div id="source-links"></div></details></section>
+  <section id="screen-settings" class="screen" tabindex="-1" aria-label="Settings"><div class="screen-header"><button class="text-btn" data-screen="home">← Home</button><h1>Settings</h1></div>
+    <form id="settings-form" class="card"><h2>Your preferences</h2><label for="profile-name">Name</label><input id="profile-name" maxlength="60" required autocomplete="given-name"><label for="start-date">Programme start date</label><input id="start-date" type="date" required><button class="btn btn-primary btn-full" type="submit">Save preferences</button></form>
+    <div id="partner-account" class="card"></div>
+    <div class="card"><h2>Reminders</h2><p>Monday, Tuesday, Thursday and Friday.</p><label for="reminder-time">Reminder time</label><input id="reminder-time" type="time" value="10:00"><button id="save-time" class="btn btn-secondary btn-full">Save reminder time</button><div id="notification-status" class="notice"></div><div class="button-stack"><button id="enable-notifications" class="btn btn-primary btn-full">Enable browser reminders</button><button id="test-notification" class="btn btn-secondary btn-full">Send a test notification</button><button id="disable-notifications" class="text-btn">Turn browser reminders off</button></div><p class="muted small">Browser reminders work while this app is open and active. They may be delayed when your phone sleeps. Closed-app push scheduling is not connected.</p><h3>Reminders when the app is closed</h3><p>Add four weekly sessions to your calendar for eight weeks, with an alert 10 minutes before each. Replace any previously imported series, including Saturday events.</p><button id="calendar-export" class="btn btn-secondary btn-full">Download calendar reminders (.ics)</button><p class="muted small">Import the file into Apple, Google or Outlook Calendar. Times follow your calendar’s local time zone. If you change the plan or time, replace the old imported series to avoid duplicate reminders.</p></div>
+    <div class="card"><h2>Install on your phone</h2><p>Open the hosted HTTPS address. On iPhone, use Safari → Share → Add to Home Screen. On Android, use your browser’s Install app or Add to Home screen option.</p><p>After the first successful online visit, the app can work offline. On iPhone, notification permission requires a Home Screen web app on iOS 16.4 or later.</p><p id="offline-status" class="muted small"></p></div>
+    <div class="card"><h2>Your data & backups</h2><p>Your full history stays in this browser on this device. If you sign in to sharing, only a short summary of the last 14 days is sent. Clearing browser data can remove your history, so export a backup regularly.</p><div class="button-stack"><button id="export-backup" class="btn btn-secondary btn-full">Export a backup</button><label class="btn btn-secondary btn-full import-label">Restore a backup<input id="import-backup" type="file" accept="application/json,.json"></label></div><p class="muted small">Restore replaces this app’s history after confirmation. Your original Training Tracker data is separate.</p></div>
+  </section>
+  <nav id="bottom-nav" aria-label="Main navigation">
+    <button class="nav-tab active" data-screen="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Home</span><span class="nav-dot"></span></button>
+    <button class="nav-tab" data-screen="strength"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-label">Train</span><span class="nav-dot"></span></button>
+    <button class="nav-tab" data-screen="progress"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label">Progress</span><span class="nav-dot"></span></button>
+    <button class="nav-tab" data-screen="plan"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Plan</span><span class="nav-dot"></span></button>
+  </nav>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p>This tracker needs JavaScript. Enable it in your browser to use the programme and save sessions.</p></noscript>
+</body>
+</html>
